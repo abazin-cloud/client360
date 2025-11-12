@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account - Douda Mcfly | BACS 2.0</title>
+    <link rel="stylesheet" href="assets/styles/salesforce-lightning-design-system.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f3f3f3;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-size: 13px;
+            color: #080707;
+        }
+
+        /* Header */
+        .global-header {
+            background: #ffffff;
+            border-bottom: 1px solid #c9c7c5;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            background: #d9291c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2px;
+        }
+
+        .logo-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: white;
+        }
+
+        .logo-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #080707;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-item {
+            font-size: 13px;
+            color: #080707;
+            text-decoration: none;
+            padding: 4px 0;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            color: #0176d3;
+        }
+
+        .nav-item.has-dropdown::after {
+            content: '▼';
+            font-size: 8px;
+            margin-left: 4px;
+            color: #706e6b;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            width: 220px;
+            height: 32px;
+            padding: 0 12px 0 32px;
+            border: 1px solid #c9c7c5;
+            border-radius: 4px;
+            font-size: 13px;
+            background: #fafaf9;
+        }
+
+        .search-input::placeholder {
+            color: #a8a7a5;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #0176d3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 50px);
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .content-area {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background: #f3f3f3;
+        }
+
+        .sidebar {
+            width: 600px;
+            background: #fafaf9;
+            border-left: 1px solid #c9c7c5;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Account Header */
+        .account-header {
+            background: #ffffff;
+            border-bottom: 1px solid #c9c7c5;
+            padding: 12px 16px;
+            width: 100%;
+        }
+
+        .account-title-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .account-title-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .account-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #5867e8 0%, #4854d8 100%);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .account-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: white;
+        }
+
+        .account-title-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .account-type {
+            font-size: 11px;
+            color: #706e6b;
+            margin-bottom: 2px;
+        }
+
+        .account-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #080707;
+            margin: 0;
+        }
+
+        .account-actions {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .action-button {
+            height: 28px;
+            padding: 0 12px;
+            border: 1px solid #c9c7c5;
+            border-radius: 4px;
+            background: #ffffff;
+            font-size: 12px;
+            color: #080707;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .action-button:hover {
+            background: #f3f2f2;
+            border-color: #0176d3;
+        }
+
+        .action-button.primary {
+            background: #0176d3;
+            color: #ffffff;
+            border-color: #0176d3;
+        }
+
+        .action-button.primary:hover {
+            background: #014486;
+        }
+
+        .action-button.dropdown::after {
+            content: '▼';
+            font-size: 8px;
+            margin-left: 4px;
+            color: #706e6b;
+        }
+
+        .more-button {
+            width: 28px;
+            height: 28px;
+            border: 1px solid #c9c7c5;
+            border-radius: 4px;
+            background: #ffffff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .account-details {
+            display: flex;
+            gap: 32px;
+            font-size: 12px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .detail-label {
+            color: #706e6b;
+            font-size: 11px;
+        }
+
+        .detail-value {
+            color: #080707;
+            font-weight: 400;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            background: #ffffff;
+            border: none;
+            border-radius: 0;
+            margin-bottom: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tabs-header {
+            display: flex;
+            border-bottom: 1px solid #c9c7c5;
+            padding: 0 16px;
+            background: #ffffff;
+        }
+
+        .tab {
+            padding: 12px 16px;
+            font-size: 13px;
+            color: #706e6b;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            font-weight: 500;
+        }
+
+        .tab:hover {
+            color: #0176d3;
+        }
+
+        .tab.active {
+            color: #0176d3;
+            border-bottom-color: #0176d3;
+        }
+
+        .tabs-content {
+            padding: 16px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        /* Connaissance Client Section */
+        .knowledge-section {
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #080707;
+            margin-bottom: 12px;
+        }
+
+        /* Référent Client Compact */
+        .referent-box-compact {
+            background: #f3f3f3;
+            border: 1px solid #c9c7c5;
+            border-radius: 8px;
+            padding: 10px 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .referent-avatar-compact {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0176d3 0%, #0059b3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .referent-avatar-compact svg {
+            width: 18px;
+            height: 18px;
+            fill: #ffffff;
+        }
+
+        .referent-info-compact {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .referent-label-compact {
+            font-size: 11px;
+            color: #706e6b;
+        }
+
+        .referent-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #0176d3;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* KPIs Blocks */
+        .kpi-block-sales,
+        .kpi-block-aftersales {
+            background: #ffffff;
+            border: 1px solid #c9c7c5;
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            flex-direction: row;
+            gap: 6px;
+            height: 140px;
+        }
+
+        .kpi-block-aftersales {
+            background: #f4fdf8;
+        }
+
+        .kpi-item-inline {
+            flex: 1;
+            background: #fafaf9;
+            border: 1px solid #e5e5e4;
+            border-radius: 6px;
+            padding: 10px 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .kpi-item-inline.sales {
+            background: #e8f4f9;
+            border-color: #b8dff1;
+        }
+
+        .kpi-item-inline.aftersales {
+            background: #ffffff;
+            border-color: #c9c7c5;
+        }
+
+        .kpi-item-inline:hover {
+            border-color: #0176d3;
+            transform: translateY(-1px);
+        }
+
+        .kpi-item-inline.sales:hover {
+            background: #d1e9f5;
+        }
+
+        .kpi-item-inline.aftersales:hover {
+            background: #c8f0dd;
+        }
+
+        .kpi-item-inline.active {
+            background: linear-gradient(135deg, #0176d3 0%, #0059b3 100%);
+            border-color: #0176d3;
+            box-shadow: 0 2px 8px rgba(1, 118, 211, 0.3);
+        }
+
+        .kpi-item-inline.sales.active {
+            background: linear-gradient(135deg, #0176d3 0%, #0059b3 100%);
+        }
+
+        .kpi-item-inline.aftersales.active {
+            background: linear-gradient(135deg, #04844b 0%, #036639 100%);
+            border-color: #04844b;
+            box-shadow: 0 2px 8px rgba(4, 132, 75, 0.3);
+        }
+
+        .kpi-item-inline.active:hover {
+            transform: translateY(-2px);
+        }
+
+        .kpi-item-inline.sales.active:hover {
+            background: linear-gradient(135deg, #014486 0%, #003d7a 100%);
+            box-shadow: 0 4px 12px rgba(1, 118, 211, 0.4);
+        }
+
+        .kpi-item-inline.aftersales.active:hover {
+            background: linear-gradient(135deg, #036639 0%, #024d2a 100%);
+            box-shadow: 0 4px 12px rgba(4, 132, 75, 0.4);
+        }
+
+        .kpi-value-inline {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0176d3;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .kpi-item-inline.active .kpi-value-inline {
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .kpi-label-inline {
+            font-size: 10px;
+            color: #3e3e3c;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            line-height: 1.3;
+        }
+
+        .kpi-label-inline.multiline {
+            padding-top: 12px;
+        }
+
+        .kpi-item-inline.active .kpi-label-inline {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        /* Knowledge Blocks */
+        .knowledge-blocks {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .knowledge-block {
+            background: #ffffff;
+            border: 1px solid #c9c7c5;
+            border-radius: 8px;
+            padding: 14px;
+            height: 140px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .block-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .block-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #080707;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .info-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 14px;
+            height: 14px;
+            background: #0176d3;
+            border-radius: 50%;
+            font-size: 10px;
+            font-weight: 700;
+            color: #ffffff;
+            cursor: pointer;
+            font-style: italic;
+        }
+
+        .block-subtitle {
+            font-size: 10px;
+            color: #080707;
+            font-weight: 600;
+        }
+
+        .bloctel-badge {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .bloctel-label {
+            font-size: 10px;
+            color: #080707;
+            font-weight: 600;
+        }
+
+        .block-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 11px;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-logo {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .brand-info {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-name {
+            font-size: 11px;
+            color: #080707;
+            font-weight: 400;
+            min-width: 50px;
+        }
+
+        .brand-badge {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            background: #e8f4f9;
+            color: #0176d3;
+            border: 1px solid #b8dff1;
+        }
+
+        .brand-date {
+            font-size: 11px;
+            color: #080707;
+            font-weight: 400;
+        }
+
+        .rgpd-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rgpd-score {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            min-width: 45px;
+            text-align: center;
+        }
+
+        .rgpd-score.good {
+            background: #04844b;
+        }
+
+        .rgpd-score.warning {
+            background: #fe9339;
+        }
+
+        .contact-items {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 12px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .contact-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon.valid {
+            background: #04844b;
+        }
+
+        .contact-icon.invalid {
+            background: #c9c7c5;
+        }
+
+        .contact-icon.blocked {
+            background: #ea001e;
+        }
+
+        .contact-icon svg {
+            width: 10px;
+            height: 10px;
+            fill: white;
+        }
+
+        .contact-label {
+            font-size: 11px;
+            color: #080707;
+        }
+
+        .nps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nps-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nps-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nps-label {
+            font-size: 11px;
+            color: #080707;
+            font-weight: 400;
+            white-space: nowrap;
+        }
+
+        .nps-value {
+            font-size: 14px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .nps-value.good {
+            background: #04844b;
+            color: #ffffff;
+            margin-left: 35px;
+        }
+
+        .nps-value.warning {
+            background: #fe9339;
+            color: #ffffff;
+        }
+
+        .nps-emoji {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* Parc Section */
+        .parc-section {
+            margin-bottom: 16px;
+        }
+
+        .parc-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .parc-count {
+            font-size: 12px;
+            color: #706e6b;
+        }
+
+        .vehicle-card {
+            background: #ffffff;
+            border: 1px solid #c9c7c5;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .vehicle-image {
+            width: 140px;
+            height: 100px;
+            object-fit: contain;
+            flex-shrink: 0;
+            background: #f8f8f8;
+            border-radius: 6px;
+            padding: 8px;
+        }
+
+        .vehicle-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vehicle-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .vehicle-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #080707;
+            margin-bottom: 4px;
+        }
+
+        .vehicle-id {
+            font-size: 11px;
+            color: #706e6b;
+        }
+
+        .vehicle-driver {
+            font-size: 11px;
+            color: #706e6b;
+            margin-top: 2px;
+        }
+
+        .vehicle-driver a {
+            color: #0176d3;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .vehicle-driver a:hover {
+            color: #014486;
+        }
+
+        .vehicle-badge {
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            background: #0176d3;
+            color: white;
+        }
+
+        .vehicle-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .vehicle-detail {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+        }
+
+        .detail-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .detail-icon svg {
+            width: 11px;
+            height: 11px;
+            fill: white;
+        }
+
+        .detail-icon.green {
+            background: #04844b;
+        }
+
+        .detail-icon.grey {
+            background: #706e6b;
+        }
+
+        .detail-icon.red {
+            background: #ea001e;
+        }
+
+        .detail-text {
+            font-size: 11px;
+            color: #080707;
+        }
+
+        .view-all-link {
+            display: block;
+            text-align: center;
+            color: #0176d3;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .view-all-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Sidebar - KPIs in sidebar */
+        .sidebar-kpis {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid #c9c7c5;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .sidebar-kpi-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #080707;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-kpis-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        @media (min-width: 1400px) {
+            .sidebar-kpis-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .sidebar-kpi-item {
+            background: #7e3ba1;
+            border-radius: 6px;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sidebar-kpi-item.aftersales {
+            background: #16878c;
+        }
+
+        .sidebar-kpi-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(126, 59, 161, 0.3);
+        }
+
+        .sidebar-kpi-item.aftersales:hover {
+            box-shadow: 0 4px 12px rgba(22, 135, 140, 0.3);
+        }
+
+        .sidebar-kpi-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .sidebar-kpi-label {
+            font-size: 9px;
+            color: #ffffff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+            line-height: 1.2;
+        }
+
+        /* Action buttons toolbar */
+        .action-toolbar {
+            display: flex;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid #c9c7c5;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .action-toolbar button {
+            flex: 1;
+        }
+
+        /* Sidebar - Activity Component */
+        .activity-component {
+            background: #ffffff;
+            border: 1px solid #c9c7c5;
+            border-radius: 8px;
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .activity-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .activity-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #080707;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .activity-title::after {
+            content: '▼';
+            font-size: 10px;
+            color: #706e6b;
+        }
+
+        .activity-new-button {
+            padding: 4px 12px;
+            height: 28px;
+            border: 1px solid #c9c7c5;
+            border-radius: 4px;
+            background: #ffffff;
+            font-size: 12px;
+            color: #080707;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .activity-new-button:hover {
+            background: #f3f2f2;
+        }
+
+        .activity-filter {
+            padding: 4px 8px;
+            border: 1px solid #c9c7c5;
+            border-radius: 4px;
+            background: #ffffff;
+            font-size: 11px;
+            color: #080707;
+            cursor: pointer;
+        }
+
+        .activity-tabs {
+            display: flex;
+            gap: 16px;
+            border-bottom: 1px solid #e5e5e4;
+            margin-bottom: 12px;
+        }
+
+        .activity-tab {
+            padding: 6px 0;
+            font-size: 11px;
+            color: #706e6b;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            white-space: nowrap;
+        }
+
+        .activity-tab.active {
+            color: #0176d3;
+            border-bottom-color: #0176d3;
+            font-weight: 600;
+        }
+
+        .activity-filter-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-button {
+            padding: 4px 10px;
+            height: 26px;
+            border: 1px solid #c9c7c5;
+            border-radius: 4px;
+            background: #ffffff;
+            font-size: 11px;
+            color: #080707;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .filter-button:hover {
+            background: #f3f2f2;
+        }
+
+        .filter-button.dropdown::after {
+            content: '▼';
+            font-size: 8px;
+            color: #706e6b;
+        }
+
+        .filter-icon {
+            width: 26px;
+            height: 26px;
+            border: 1px solid #c9c7c5;
+            border-radius: 4px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .filter-icon:hover {
+            background: #f3f2f2;
+        }
+
+        .filter-icon svg {
+            width: 12px;
+            height: 12px;
+            fill: #706e6b;
+        }
+
+        .timeline-section {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .timeline-header {
+            font-size: 11px;
+            color: #706e6b;
+            margin-bottom: 12px;
+            padding-left: 8px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            cursor: pointer;
+        }
+
+        .timeline-icon-wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .timeline-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: #fef3e8;
+            border: 1px solid #fcddb3;
+        }
+
+        .timeline-icon.event {
+            background: #fef3e8;
+            border-color: #fcddb3;
+        }
+
+        .timeline-icon.task {
+            background: #e8f9ef;
+            border-color: #b8e6cd;
+        }
+
+        .timeline-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: #fe9339;
+        }
+
+        .timeline-icon.task svg {
+            fill: #04844b;
+        }
+
+        .timeline-line {
+            width: 2px;
+            flex: 1;
+            background: #e5e5e4;
+            margin-top: 4px;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding-bottom: 8px;
+        }
+
+        .timeline-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #080707;
+            margin-bottom: 2px;
+        }
+
+        .timeline-description {
+            font-size: 11px;
+            color: #706e6b;
+            margin-bottom: 4px;
+        }
+
+        .timeline-date {
+            font-size: 11px;
+            color: #706e6b;
+        }
+
+        .timeline-more {
+            width: 28px;
+            height: 28px;
+            border: 1px solid #c9c7c5;
+            border-radius: 4px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .timeline-item:hover .timeline-more {
+            opacity: 1;
+        }
+
+        .timeline-footer {
+            text-align: center;
+            padding-top: 8px;
+        }
+
+        .view-all-link-small {
+            color: #0176d3;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .view-all-link-small:hover {
+            text-decoration: underline;
+        }
+
+        /* Past Section */
+        .past-section {
+            margin-top: 16px;
+        }
+
+        .past-header {
+            font-size: 11px;
+            color: #706e6b;
+            margin-bottom: 12px;
+            padding-left: 8px;
+            border-left: 2px dashed #e5e5e4;
+        }
+    </style>
+</head>
+<body>
+    <!-- Global Header -->
+    <div class="global-header">
+        <div class="header-left">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18.92 5.01C18.72 4.42 18.16 4 17.5 4h-11c-.66 0-1.21.42-1.42 1.01L3 11v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 15c-.83 0-1.5-.67-1.5-1.5S5.67 12 6.5 12s1.5.67 1.5 1.5S7.33 15 6.5 15zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 10l1.5-4.5h11L19 10H5z"/>
+                    </svg>
+                </div>
+                <span class="logo-text">BACS 2.0</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item">Accueil</a>
+                <a href="#" class="nav-item">Comptes</a>
+                <a href="#" class="nav-item has-dropdown">Contacts</a>
+                <a href="#" class="nav-item has-dropdown">Activités</a>
+            </nav>
+        </div>
+        <div class="header-right">
+            <div class="search-container">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="#706e6b">
+                    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <input type="text" class="search-input" placeholder="Search...">
+            </div>
+            <div class="user-avatar">U</div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Account Header (full width) -->
+        <div class="account-header">
+            <div class="account-title-row">
+                <div class="account-title-left">
+                    <div class="account-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16.5 12c1.38 0 2.49-1.12 2.49-2.5S17.88 7 16.5 7 14 8.12 14 9.5s1.12 2.5 2.5 2.5zM9 11c1.66 0 2.99-1.34 2.99-3S10.66 5 9 5C7.34 5 6 6.34 6 8s1.34 3 3 3zm7.5 3c-1.83 0-5.5.92-5.5 2.75V19h11v-2.25c0-1.83-3.67-2.75-5.5-2.75zM9 13c-2.33 0-7 1.17-7 3.5V19h7v-2.25c0-.85.33-2.34 2.37-3.47C10.5 13.1 9.66 13 9 13z"/>
+                        </svg>
+                    </div>
+                    <div class="account-title-info">
+                        <div class="account-type">Account</div>
+                        <h1 class="account-name">Douda Mcfly</h1>
+                    </div>
+                </div>
+                <div class="account-actions">
+                    <button class="action-button">Edit</button>
+                    <button class="action-button">New Case</button>
+                    <button class="action-button primary">Log a Call</button>
+                    <button class="more-button">▼</button>
+                </div>
+            </div>
+            <div class="account-details">
+                <div class="detail-item">
+                    <div class="detail-label">Account Name</div>
+                    <div class="detail-value">Fleet Name</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Type</div>
+                    <div class="detail-value">Fleet</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Account Number</div>
+                    <div class="detail-value">XXXXXXXXXXX</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Status</div>
+                    <div class="detail-value">Accepted</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Received Date</div>
+                    <div class="detail-value">XX/XX/XXXX</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Source Code</div>
+                    <div class="detail-value">XXXXXX</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Content Wrapper (Content + Sidebar) -->
+        <div class="content-wrapper">
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Tabs Container -->
+                <div class="tabs-container">
+                <div class="tabs-header">
+                    <div class="tab active">Synthèse</div>
+                    <div class="tab">Vente</div>
+                </div>
+                <div class="tabs-content">
+                    <!-- Connaissance Client Section -->
+                    <div class="knowledge-section">
+                        <!-- Ligne 1: Référent Client -->
+                        <div style="margin-bottom: 12px;">
+                            <div class="referent-box-compact">
+                                <div class="referent-avatar-compact">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                    </svg>
+                                </div>
+                                <div class="referent-info-compact">
+                                    <div class="referent-label-compact">Référent client</div>
+                                    <div class="referent-name">Kazuki Tagawa</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ligne 2: Connaissance Client -->
+                        <div class="section-title" style="margin-bottom: 12px;">Connaissance Client</div>
+                        
+                        <div class="knowledge-blocks">
+                            <!-- Profil Block -->
+                            <div class="knowledge-block">
+                                <div class="block-header">
+                                    <div class="block-title">Profil<span class="info-icon">i</span></div>
+                                    <div class="block-subtitle">Client depuis 2006</div>
+                                </div>
+                                <div class="block-content">
+                                    <div class="brand-row">
+                                        <img src="toyota.png" alt="Toyota" class="brand-logo">
+                                        <div class="brand-info">
+                                            <span class="brand-name">Toyota</span>
+                                            <span class="brand-badge">Fidèle</span>
+                                        </div>
+                                    </div>
+                                    <div class="brand-row">
+                                        <img src="lexus.png" alt="Lexus" class="brand-logo">
+                                        <div class="brand-info">
+                                            <span class="brand-name">Lexus</span>
+                                            <span class="brand-badge">Fidèle</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- RGPD Block -->
+                            <div class="knowledge-block">
+                                <div class="block-header">
+                                    <div class="block-title">RGPD<span class="info-icon">i</span></div>
+                                    <div class="bloctel-badge">
+                                        <div class="contact-icon blocked">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                                            </svg>
+                                        </div>
+                                        <span class="bloctel-label">Bloctel</span>
+                                    </div>
+                                </div>
+                                <div class="block-content">
+                                    <div class="rgpd-row">
+                                        <img src="toyota.png" alt="Toyota" class="brand-logo">
+                                        <span class="brand-name">Toyota</span>
+                                        <div class="rgpd-score good">6/8</div>
+                                    </div>
+                                    <div class="rgpd-row">
+                                        <img src="lexus.png" alt="Lexus" class="brand-logo">
+                                        <span class="brand-name">Lexus</span>
+                                        <div class="rgpd-score warning">4/8</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Contactabilité Block -->
+                            <div class="knowledge-block">
+                                <div class="block-header">
+                                    <div class="block-title">Contactabilité<span class="info-icon">i</span></div>
+                                </div>
+                                <div style="padding-top: 5px;" class="block-content">
+                                    <div class="contact-items">
+                                        <div class="contact-item">
+                                            <div class="contact-icon valid">
+                                                <svg viewBox="0 0 24 24">
+                                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                                </svg>
+                                            </div>
+                                            <span class="contact-label">Téléphone valide</span>
+                                        </div>
+                                        <div class="contact-item">
+                                            <div class="contact-icon valid">
+                                                <svg viewBox="0 0 24 24">
+                                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                                </svg>
+                                            </div>
+                                            <span class="contact-label">Portable valide</span>
+                                        </div>
+                                        <div style="padding-top: 12px;" class="contact-item">
+                                            <div class="contact-icon valid">
+                                                <svg viewBox="0 0 24 24">
+                                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                                </svg>
+                                            </div>
+                                            <span class="contact-label">Email valide</span>
+                                        </div>
+                                        <div style="padding-top: 12px;" class="contact-item">
+                                            <div class="contact-icon valid">
+                                                <svg viewBox="0 0 24 24">
+                                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                                </svg>
+                                            </div>
+                                            <span class="contact-label">Autre téléphone</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- NPS Block -->
+                            <div class="knowledge-block">
+                                <div class="block-header">
+                                    <div class="block-title">NPS<span class="info-icon">i</span></div>
+                                </div>
+                                <div class="block-content">
+                                    <div class="nps-container">
+                                        <div class="nps-item">
+                                            <div class="nps-info">
+                                                <div class="nps-label">NPS Vente :</div>
+                                                <div class="nps-value good">92</div>
+                                            </div>
+                                        </div>
+                                        <div class="nps-item">
+                                            <div class="nps-info">
+                                                <div class="nps-label">NPS Après-Vente :</div>
+                                                <div class="nps-value warning">52</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Parc Section -->
+                    <div class="parc-section">
+                        <div class="parc-header">
+                            <div class="section-title">Parc (2)</div>
+                        </div>
+
+                        <!-- Vehicle Card 1 -->
+                        <div class="vehicle-card">
+                            <img src="yariscross.png" alt="Toyota Yaris Cross" class="vehicle-image">
+                            <div class="vehicle-info">
+                                <div class="vehicle-header">
+                                    <div>
+                                        <div class="vehicle-name">Toyota Yaris Cross</div>
+                                        <div class="vehicle-id">GZ-282-MT - VIN:JJDKMLD • Parc Client depuis le 02/01/2021</div>
+                                        <div class="vehicle-driver">Conducteur : <a href="#">Kazuki Tagawa</a></div>
+                                    </div>
+                                    <div class="vehicle-badge">Nouveau devis</div>
+                                </div>
+                                <div class="vehicle-details">
+                                    <div class="vehicle-detail">
+                                        <div class="detail-icon green">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                            </svg>
+                                        </div>
+                                        <span class="detail-text">Garantie Aucune</span>
+                                    </div>
+                                    <div class="vehicle-detail">
+                                        <div class="detail-icon green">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                            </svg>
+                                        </div>
+                                        <span class="detail-text">Eligibilité Relax Oui</span>
+                                    </div>
+                                    <div class="vehicle-detail">
+                                        <div class="detail-icon red">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                                            </svg>
+                                        </div>
+                                        <span class="detail-text">Campagne de rappel 1 campagne active</span>
+                                    </div>
+                                    <div class="vehicle-detail">
+                                        <div class="detail-icon green">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                            </svg>
+                                        </div>
+                                        <span class="detail-text">Contrat entretien Oui</span>
+                                    </div>
+                                    <div class="vehicle-detail">
+                                        <div class="detail-icon green">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                            </svg>
+                                        </div>
+                                        <span class="detail-text">Contract TFS/Kinto LOA</span>
+                                    </div>
+                                    <div class="vehicle-detail">
+                                        <div class="detail-icon grey">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                                            </svg>
+                                        </div>
+                                        <span class="detail-text">Contrat TIS NON</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vehicle Card 2 -->
+                        <div class="vehicle-card">
+                            <img src="corolla.png" alt="Toyota Corolla" class="vehicle-image">
+                            <div class="vehicle-info">
+                                <div class="vehicle-header">
+                                    <div>
+                                        <div class="vehicle-name">Toyota Corolla</div>
+                                        <div class="vehicle-id">FG-121-AB - EJKLLSSEMSKDMLD • Parc Client depuis le 19/12/2019</div>
+                                        <div class="vehicle-driver">Conducteur : <a href="#">Akira Tanaka</a></div>
+                                    </div>
+                                    <div class="vehicle-badge">Nouveau devis</div>
+                                </div>
+                                <div class="vehicle-details">
+                                    <div class="vehicle-detail">
+                                        <div class="detail-icon green">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                            </svg>
+                                        </div>
+                                        <span class="detail-text">Garantie Relax</span>
+                                    </div>
+                                    <div class="vehicle-detail">
+                                        <div class="detail-icon green">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                            </svg>
+                                        </div>
+                                        <span class="detail-text">Eligibilité Relax Oui</span>
+                                    </div>
+                                    <div class="vehicle-detail">
+                                        <div class="detail-icon green">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                            </svg>
+                                        </div>
+                                        <span class="detail-text">Campagne de rappel Aucune campagne active</span>
+                                    </div>
+                                    <div class="vehicle-detail">
+                                        <div class="detail-icon grey">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                                            </svg>
+                                        </div>
+                                        <span class="detail-text">Contrat entretien Non</span>
+                                    </div>
+                                    <div class="vehicle-detail">
+                                        <div class="detail-icon grey">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                                            </svg>
+                                        </div>
+                                        <span class="detail-text">Contract TFS/Kinto Aucun</span>
+                                    </div>
+                                    <div class="vehicle-detail">
+                                        <div class="detail-icon green">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                            </svg>
+                                        </div>
+                                        <span class="detail-text">Contrat TIS Oui</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="#" class="view-all-link">View all</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+            <!-- KPIs Section -->
+            <div class="sidebar-kpis">
+                <div class="sidebar-kpi-title">Activités en cours</div>
+                <div class="sidebar-kpis-grid">
+                    <div class="sidebar-kpi-item" onclick="openDashboard('contacts')">
+                        <div class="sidebar-kpi-value">2</div>
+                        <div class="sidebar-kpi-label">CONTACTS</div>
+                    </div>
+                    <div class="sidebar-kpi-item" onclick="openDashboard('opportunities')">
+                        <div class="sidebar-kpi-value">1</div>
+                        <div class="sidebar-kpi-label">OPPORTUNITÉ<br>VENTE</div>
+                    </div>
+                    <div class="sidebar-kpi-item aftersales" onclick="openDashboard('maintenance')">
+                        <div class="sidebar-kpi-value">3</div>
+                        <div class="sidebar-kpi-label">TÂCHES <br>APRÈS-VENTE</div>
+                    </div>
+                    <div class="sidebar-kpi-item aftersales" onclick="openDashboard('apv-opportunities')">
+                        <div class="sidebar-kpi-value">0</div>
+                        <div class="sidebar-kpi-label">OPPORTUNITÉ<br>APRÈS-VENTE</div>
+                    </div>
+                  
+                </div>
+            </div>
+
+            <!-- Action Toolbar -->
+            <div class="action-toolbar">
+                <button class="action-button dropdown">Envoyer email</button>
+                <button class="action-button dropdown">Nouvelle tâche</button>
+                <button class="action-button dropdown">Nouvel événemer</button>
+            </div>
+
+            <!-- Activity Component -->
+            <div class="activity-component">
+                <div class="activity-header">
+                    <div class="activity-title">Activity</div>
+                    <button class="activity-new-button">New +</button>
+                </div>
+                <div class="activity-tabs">
+                    <div class="activity-tab active">All Events - Most Recent Event</div>
+                </div>
+                <div class="activity-filter-row">
+                    <button class="filter-button dropdown">Filtres : Depuis 2 mois - Toutes les activités - Appels consignés, E-mails, Événe...</button>
+                    <button class="filter-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                        </svg>
+                    </button>
+                    <button class="filter-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Timeline Section -->
+                <div class="timeline-section">
+                    <div class="timeline-header">Upcoming</div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-icon-wrapper">
+                            <div class="timeline-icon event">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/>
+                                </svg>
+                            </div>
+                            <div class="timeline-line"></div>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Event Subject</div>
+                            <div class="timeline-description">Event description</div>
+                            <div class="timeline-date">15/05/22</div>
+                        </div>
+                        <button class="timeline-more">▼</button>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon-wrapper">
+                            <div class="timeline-icon task">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                                </svg>
+                            </div>
+                            <div class="timeline-line"></div>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Task Subject</div>
+                            <div class="timeline-description">Task description</div>
+                            <div class="timeline-date">29/04/22</div>
+                        </div>
+                        <button class="timeline-more">▼</button>
+                    </div>
+                </div>
+
+                <!-- Past Section -->
+                <div class="past-section">
+                    <div class="past-header">Past</div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-icon-wrapper">
+                            <div class="timeline-icon event">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Event Subject</div>
+                            <div class="timeline-description">Event description</div>
+                            <div class="timeline-date">12/03/21</div>
+                        </div>
+                        <button class="timeline-more">▼</button>
+                    </div>
+                </div>
+
+                <div class="timeline-footer">
+                    <a href="#" class="view-all-link-small">View all</a>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // KPI Dashboard functions
+        function openDashboard(type) {
+            console.log('Opening dashboard for:', type);
+            const dashboardNames = {
+                'contacts': 'Dashboard Contacts',
+                'opportunities': 'Dashboard Opportunités Vente',
+                'apv-opportunities': 'Dashboard Opportunités APV',
+                'maintenance': 'Dashboard Travaux à prévoir'
+            };
+            alert(`Ouverture du ${dashboardNames[type]} - Fonctionnalité à implémenter`);
+        }
+    </script>
+</body>
+</html>
+
